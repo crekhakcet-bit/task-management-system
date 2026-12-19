@@ -101,27 +101,35 @@ MONGO_URI=your_mongodb_atlas_connection_string
 
 ## 9. Installation Steps
 
+### Backend
 ```bash
 git clone <your-repo-url>
 cd Milestone-Project-3-Task-Management
 npm install
 ```
 
+### Frontend
+```bash
+cd frontend
+npm install
+```
+
 ## 10. How to Run Locally
 
-Start the development server with Nodemon:
-
+### 1. Start the Backend Server (Port 5001)
 ```bash
+cd Milestone-Project-3-Task-Management
 npm run dev
 ```
 
-Or start in production mode:
-
+### 2. Start the Frontend Development Server (Port 5173)
 ```bash
-npm start
+cd Milestone-Project-3-Task-Management/frontend
+npm run dev
 ```
 
-The server will run on `http://localhost:5000` by default.
+- **Frontend URL:** `http://localhost:5173`
+- **Backend API URL:** `http://localhost:5001`
 
 ## 11. Complete API Endpoint Documentation
 

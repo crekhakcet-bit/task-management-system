@@ -1,29 +1,29 @@
+
 const mongoose = require('mongoose');
 
-/**
- * Connects to MongoDB Atlas using the MONGO_URI environment variable.
- * Uses 'taskdb' as the database name.
- */
 const connectDB = async () => {
-  const mongoUri = process.env.MONGO_URI;
+    try {
+        const mongoUri = process.env.MONGO_URI;
 
-  if (!mongoUri || mongoUri === 'your_mongodb_atlas_connection_string') {
-    console.warn(
-      'Warning: MONGO_URI is not configured in .env. Please set a valid MongoDB Atlas connection string.'
-    );
-    return false;
-  }
+        if (!mongoUri) {
+            throw new Error('MONGO_URI is missing in .env file');
+        }
 
-  try {
-    const conn = await mongoose.connect(mongoUri, {
-      dbName: 'taskdb',
-    });
-    console.log(`MongoDB Connected: ${conn.connection.host} (Database: ${conn.connection.name})`);
-    return true;
-  } catch (error) {
-    console.error(`MongoDB Connection Error: ${error.message}`);
-    return false;
-  }
+        const conn = await mongoose.connect(mongoUri);
+
+        console.log('=================================');
+        console.log('MongoDB Connected Successfully!');
+        console.log(`Host: ${conn.connection.host}`);
+        console.log(`Database: ${conn.connection.name}`);
+        console.log('=================================');
+
+        return true;
+
+    } catch (error) {
+        console.error('MongoDB Connection Failed!');
+        console.error(error.message);
+        process.exit(1);
+    }
 };
 
 module.exports = connectDB;
